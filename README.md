@@ -115,3 +115,18 @@ of the content doc say omit rather than fake. The trust strip uses launch copy.
 
 `/about` and `/how-we-work` (currently redirected). `/insights` needs real posts.
 Privacy and Terms need legal review before launch.
+
+## HVAC simulation
+
+`/demos/hvac` is a noindex interactive walkthrough using fictional inquiries.
+It has no live CRM, calendar, AI model or n8n connection and never sends a
+message. State exists only in the current browser session and clears on reload.
+The eight scenarios cover routing, missing data, safety escalation, duplicate
+webhooks, CRM retry, reply/opt-out cancellation and calendar conflicts.
+
+The behavior is in `src/lib/hvac-demo.ts`, the interface is in
+`src/components/hvac-demo.tsx`, and the connected-pilot scope is in
+`docs/hvac-demo-scope.md`. Run `npm run test:demo` with Node 22.6+ (Node 24
+recommended), plus `npm run lint` and `npm run build`. Runtime deployment
+requirements remain unchanged. A passing simulation does not verify a connected
+production workflow; sandbox integrations are the next stage.

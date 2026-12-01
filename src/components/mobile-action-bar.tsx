@@ -78,7 +78,9 @@ export function MobileActionBar() {
      submit button with a link back to itself — and on the thank-you page
      beneath it, the visitor has just done what it asks. */
   const onTarget = pathname.startsWith(placeholders.bookingUrl);
-  const visible = past && !atContact && !onTarget;
+  // Interactive demos need the bottom of the viewport for their controls.
+  const onDemo = pathname.startsWith("/demos/");
+  const visible = past && !atContact && !onTarget && !onDemo;
 
   const bar = (
     <AnimatePresence>
